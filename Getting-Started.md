@@ -22,7 +22,7 @@ npm run dev                    # http://localhost:3011
 npm run user:create -- you@example.com --superadmin --local   # prints a link to choose a password
 ```
 
-Locally the portals are at `http://studio.localhost:3011`, `it.localhost:3011`, `bank.localhost:3011`, `admin.localhost:3011` and `agency.localhost:3011` (browsers resolve `*.localhost` by themselves). Plain `localhost:3011` is the public website (home, releases, artists), like `lonelyrecords.com`.
+Locally the portals are at `http://studio.localhost:3011`, `it.localhost:3011`, `bank.localhost:3011`, `admin.localhost:3011` and `agency.localhost:3011` (browsers resolve `*.localhost` by themselves). Plain `localhost:3011` is the public website (the night-sky homepage, artists, about), like `lonelyrecords.com`.
 
 Local secrets go in `.dev.vars` (copy `.dev.vars.example`). Nothing is required to start; each integration says on IT > Integrations what it still needs.
 

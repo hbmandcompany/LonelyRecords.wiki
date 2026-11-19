@@ -31,7 +31,7 @@ lonelyrecords.com  ─┐
 studio.  it.        │     one Cloudflare Worker          the label's Mac mini
 bank.  admin.       ├──▶  D1 database · R2 files   ◀──▶  Typewriter: compose, train,
 agency.  press.     │     KV · Browser Run              render, research (PyTorch on
-store.  careers.   ─┘     (all on Cloudflare)            Apple silicon, Ollama)
+careers.          ─┘     (all on Cloudflare)            Apple silicon, Ollama)
 ```
 
 - **The website** is a Next.js app (App Router, TypeScript, Tailwind) running on Cloudflare Workers, with D1 for data and R2 for files. Nothing runs on Vercel or Supabase.

@@ -6,8 +6,9 @@ Everything on the web side is **one Cloudflare Worker** built with vinext (Next.
 
 | Host | What it serves |
 | --- | --- |
-| `lonelyrecords.com` | The public site: home, releases, artists, about, contact (with paid demo submission), YouTube |
-| `press.` `store.` `careers.` | Press stories, the store, job postings |
+| `lonelyrecords.com` | The public site, pure black: the night-sky homepage, artists, about, contact (with paid demo submission), YouTube |
+| `press.` `careers.` | Press stories, job postings |
+| `store.` | The old shop address: redirects to the homepage |
 | `studio.` `it.` `bank.` `admin.` `agency.` | The signed-in portals |
 | `office.` | The Studio's old address. Pages redirect to `studio.` with a 308, and the Mac mini's agent API still answers there |
 
