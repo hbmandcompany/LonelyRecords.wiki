@@ -35,7 +35,11 @@ Live audio and video rooms, one per channel, the way a Slack huddle hangs off a 
 
 - The **rooms badge** on the chat card shows who is in a call.
 - **Joining** turns the chat card into the meeting: grid or spotlight, pin a tile, active-speaker ring, mute (⌘D), camera (⌘E), screen sharing, raise a hand, reactions, in-call messages (posted to the channel), the people list, and microphone and camera choice.
-- **Go back** returns to the chat while the call continues in a floating island with a LIVE dot; drag it anywhere.
+- **Go back**, or opening any other Studio page, keeps the call going and floats the person talking in a **portrait window, like a phone's picture in picture**:
+  - drag it anywhere; let go and it glides to the nearest corner, carried by how fast you threw it;
+  - throw it past the left or right edge and it tucks against the screen edge with a tab; tap the tab to bring it back;
+  - double-click switches between small and large;
+  - tap or hover for mute, open the meeting, and leave.
 
 ### Getting in: the waiting room
 
