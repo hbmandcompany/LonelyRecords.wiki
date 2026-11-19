@@ -40,7 +40,7 @@ Add `migrations/00NN_name.sql`, try it with `npm run db:migrate:local`, then `np
 | 0009 | Meet |
 | 0010–0013 | Music intelligence, contemporary music, the label catalog, artist styles |
 | 0014 | The Office renamed to the Studio (portal ids, the sessions table, job copy) |
-| 0015 | Google Workspace: Chat space per channel, Meet space per room |
+| 0015 | Google Chat space per channel; Studio Meet's waiting room (knocks, let in, invites) |
 
 ## Secrets
 

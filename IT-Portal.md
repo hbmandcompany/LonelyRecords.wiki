@@ -15,7 +15,7 @@
 | **Datasets** | The `datasets` R2 bucket: training data and model checkpoints |
 | **Library** | The IT Library: a wiki of artists, releases and genres (rap, trap, drill, gangsta rap lineage), with each artist's researched **Sound** profile for type beats |
 | **Discography** | Release metadata pulled from MusicBrainz |
-| **Integrations** | Every external service, what it needs and whether it is connected; Dropbox; **Google Workspace APIs** (Drive into the Locker, Google Meet rooms, Google Chat links) |
+| **Integrations** | Every external service, what it needs and whether it is connected; Dropbox; **Google Workspace APIs** (Drive into the Locker, Google Chat links) |
 | **Logs** | Job logs and training logs |
 | **Keys and deploys** | Worker secrets (rotate without a terminal) and deploys |
 

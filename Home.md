@@ -21,7 +21,8 @@ It is written for three kinds of reader:
 | Understand chords, scales and progressions for modern music | This wiki | [[Music Theory for Producers]] |
 | Train the network on the label's own sessions | IT > Intelligence | [[Training Guide]], [[Music Intelligence]] |
 | Share files, meet, chat, plan releases | Studio | [[Studio]] |
-| Connect Google Drive, Meet and Chat | IT > Integrations | [[Google Workspace]] |
+| Connect Google Drive and Chat | IT > Integrations | [[Google Workspace]] |
+| Hold a call; let people in or invite them | Studio Home | [[Studio]] |
 
 ## The pieces
 

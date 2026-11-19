@@ -37,15 +37,16 @@ Live audio and video rooms, one per channel, the way a Slack huddle hangs off a 
 - **Joining** turns the chat card into the meeting: grid or spotlight, pin a tile, active-speaker ring, mute (⌘D), camera (⌘E), screen sharing, raise a hand, reactions, in-call messages (posted to the channel), the people list, and microphone and camera choice.
 - **Go back** returns to the chat while the call continues in a floating island with a LIVE dot; drag it anywhere.
 
-Who carries the media is set by `MEET_PROVIDER`:
+### Getting in: the waiting room
 
-| Setting | What happens |
-| --- | --- |
-| `builtin` (default) | Browsers connect directly (WebRTC), good for about 4 to 6 people. Cloudflare TURN can relay on strict networks |
-| `google` | Each room gets its own **Google Meet** link, made once and kept; Join opens it in a new tab |
-| `cloudflare`, `livekit`, `daily`, `zoom` | Server side ready; browser adapters still to write |
+Calls happen inside the Studio, never through an outside link.
 
-Google Meet cannot run inside another site, so with `google` the room's badge and people list show only built-in calls.
+- **An empty room**: the first person to join starts the call.
+- **A call already going**: you **knock**. Everyone in the call sees "*name* wants to join #room" with **Let in** and **Not now**, on whatever Studio page they are on. You see "Asking to join" until someone answers; the camera and microphone open only once you are in. If nobody lets you in you are told, and you can knock again.
+- **Invited**: anyone in the call can open **People > Invite to the call** and invite a teammate. The teammate gets a **Join** notice wherever they are in the Studio and walks straight in, without knocking, for the next hour.
+- **Dropped connection**: someone whose connection dropped gets back in without knocking for a few minutes. Someone who pressed Leave knocks again.
+
+Calls run directly between browsers (WebRTC), good for about 4 to 6 people, with Cloudflare's relay for strict networks.
 
 ## Files (Dropbox)
 

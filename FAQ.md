@@ -54,14 +54,17 @@ In Google Drive as the backup, copied into the Locker (R2) for use: IT > Integra
 **Does the Locker keep old versions of files?**
 No. Overwriting or deleting a file in the Locker (R2) is final. Keep originals in Drive or Dropbox.
 
-**Why can't Google Meet open inside the Studio?**
-Google does not allow Meet to be embedded in other sites. With `MEET_PROVIDER=google`, Join opens the room's Meet link in a new tab.
+**How do people get into a call?**
+The first person in a room starts the call. After that, people knock and someone in the call lets them in, or someone in the call invites them and they walk straight in. Nothing opens outside the Studio; Google Meet is not used because it only works as an outside link.
+
+**I knocked and nothing happens.**
+Someone in the call has to press Let in. The notice shows on every Studio page they have open, within a few seconds.
 
 **Messages from Google Chat do not show up on the site.**
 The mirror goes one way, site to Google Chat.
 
 **The Google Workspace card says "Reconnect".**
-The connection was made before Drive, Meet or Chat scopes were added. Press Reconnect Google Workspace and approve.
+The connection was made before the Drive or Chat scopes were added. Press Reconnect Google Workspace and approve.
 
 **Google Chat says the app is not configured.**
 Fill in the Chat API's Configuration page in the Cloud console (name, avatar, description). Chat also needs a Workspace account. See [[Google Workspace]].

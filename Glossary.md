@@ -80,6 +80,8 @@
 
 **Syncopation** — Accents off the strong beats.
 
+**Waiting room** — Studio Meet's door: once a call is going, newcomers knock and someone in the call lets them in, unless they were invited.
+
 **Theory engine** — Typewriter's rule-based writer: idiomatic progressions, voice leading, random-walk melodies bent to chord tones, counterpoint by shortest path.
 
 **Trap** — Here always rap trap, the Atlanta and gangsta-rap lineage: half-time, 808s, rolling hats, 130–170 BPM. Never EDM trap.

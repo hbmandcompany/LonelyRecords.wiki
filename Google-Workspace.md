@@ -3,9 +3,11 @@
 One Google Cloud project serves four things:
 
 1. **"Continue with Google"** on every portal's sign-in screen.
-2. **The Workspace data connection**, connected once for the label from IT > Integrations: Drive, Gmail and Calendar for Bank and IT, plus Meet and Chat.
+2. **The Workspace data connection**, connected once for the label from IT > Integrations: Drive, Gmail and Calendar for Bank and IT, plus Chat.
 3. **The YouTube Data API** for the public YouTube page.
-4. **Drive, Meet and Chat on the site**: Drive folders copied into the Locker, Studio Meet rooms on Google Meet, team channels mirrored to Google Chat spaces.
+4. **Drive and Chat on the site**: Drive folders copied into the Locker, and team channels mirrored to Google Chat spaces.
+
+Google Meet is **not** used: it can only hand out a link that opens outside the Studio. Calls stay in Studio Meet, where people get in by invitation or by being let in (see [[Studio]]).
 
 The site talks to Google directly; there is no middleman service.
 
@@ -20,7 +22,7 @@ Google Cloud console > IAM & Admin > Create a project (for example `lonely-recor
 APIs & Services > Library, or from a terminal signed in to the project's account:
 
 ```bash
-gcloud services enable drive.googleapis.com meet.googleapis.com chat.googleapis.com \
+gcloud services enable drive.googleapis.com chat.googleapis.com \
   gmail.googleapis.com calendar-json.googleapis.com admin.googleapis.com youtube.googleapis.com \
   --project <project-id>
 ```
@@ -28,7 +30,6 @@ gcloud services enable drive.googleapis.com meet.googleapis.com chat.googleapis.
 | API | Used by |
 | --- | --- |
 | Google Drive API | Drive into the Locker; Bank and IT documents |
-| Google Meet REST API | Studio Meet rooms on Google Meet |
 | Google Chat API | Team channels mirrored to Google Chat |
 | Gmail API | Bank: read-only invoice and receipt search |
 | Google Calendar API | IT: bookings |
@@ -52,7 +53,6 @@ The Chat API refuses every call until its **Configuration** page is filled in, e
 | `gmail.readonly` | Bank receipts and invoices |
 | `calendar.readonly` | Bookings |
 | `admin.directory.user.readonly` | The Workspace user directory |
-| `meetings.space.created` | Create a Google Meet space per Studio room |
 | `chat.spaces.readonly` | List the Chat spaces to link |
 | `chat.messages.create` | Post team chat messages into a linked space |
 
@@ -76,7 +76,7 @@ https://bank.lonelyrecords.com/api/integrations/google/callback
 
 ### 7. Connect
 
-IT > Integrations > **Connect Google Workspace** and approve. A connection made before Meet and Chat were added needs **Reconnect** to grant their scopes. The **Google Workspace APIs** card shows each API as *Ready*, *Reconnect* (scopes missing) or *Not connected*.
+IT > Integrations > **Connect Google Workspace** and approve. A connection made before Chat was added needs **Reconnect** to grant its scopes. The **Google Workspace APIs** card shows each API as *Ready*, *Reconnect* (scopes missing) or *Not connected*.
 
 ## Using it
 
@@ -89,10 +89,6 @@ IT > Integrations > Google Workspace APIs > **Google Drive into the Locker**:
 3. **Copy folder**: every file under it, sub-folders included, is copied into the Locker (R2) with a progress bar. Failures are listed by file.
 
 Drive stays the backup; the Locker is what the Studio and the Mac mini read. Google Docs, Sheets and Slides have no file to copy and are skipped. Very large folders are planned up to 2,000 files at a time; copy their sub-folders one by one for the rest. Copying again overwrites files with the same path.
-
-### Google Meet rooms
-
-Set `MEET_PROVIDER=google` in IT > Keys and deploys. Each Studio Meet room (#general, #studio, #releases, #a&r and the others) gets one Google Meet space the first time someone joins, stored so everyone in the room gets the same link. **Join** opens it in a new tab. Workspace members join directly; anyone else asks to be let in. If Google refuses (API off, scope missing), the room falls back to the built-in call and says why.
 
 ### Google Chat
 
@@ -111,8 +107,7 @@ Messages written in Google Chat do not come back to the site.
 | --- | --- |
 | Sign-in | `components/portal/login-form.tsx`, `lib/actions/auth.ts`, `lib/google-signin.ts`, `app/auth/google/callback/route.ts` |
 | Workspace connection | `app/api/integrations/[provider]/{connect,callback,disconnect}/route.ts`, `lib/integrations/*` |
-| Drive, Meet and Chat calls | `lib/google/workspace.ts`, `app/api/google/[action]/route.ts` |
+| Drive and Chat calls | `lib/google/workspace.ts`, `app/api/google/[action]/route.ts` |
 | The IT card | `components/portal/it/google-workspace-board.tsx` |
-| Google Meet rooms | `lib/meet/providers.ts`, `components/portal/meet/meet-context.tsx` |
 | Chat mirror | `app/api/team/[action]/route.ts` |
-| Tables | `migrations/0015_google_workspace.sql` (`team_channels.google_chat_space`, `google_meet_spaces`) |
+| Tables | `migrations/0015_google_workspace.sql` (`team_channels.google_chat_space`; also `meet_admissions`, Studio Meet's waiting room) |
